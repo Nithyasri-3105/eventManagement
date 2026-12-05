@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema } from "../components/FormSchema/registerSchema";
-import API from "../api";
+import API from "../components/api";
 
 function Register() {
     const navigate = useNavigate();
@@ -19,7 +19,7 @@ function Register() {
         console.log(data);
 
         try {
-            const response = await API.post("/api/users/register", data);
+            const response = await API.post("/api/auth/register", data);
 
             if (response.data.success === true) {
                 alert("Register success");
@@ -39,22 +39,22 @@ function Register() {
 
                 <label htmlFor="name">Name :</label>
                 <input type="text" placeholder="Enter your name" id="name" {...register("name")} />
-                <p>{errors.name.message}</p>
+                <p>{errors.name?.message}</p>
                 <br />
 
                 <label htmlFor="email">Email :</label>
                 <input type="email" placeholder="Enter your email" id="email" {...register("email")} />
-                <p>{errors.email.message}</p>
+                <p>{errors.email?.message}</p>
                 <br />
 
                 <label htmlFor="password">Password :</label>
                 <input type="password" placeholder="Enter your password" id="password" {...register("password")} />
-                <p>{errors.password.message}</p>
+                <p>{errors.password?.message}</p>
                 <br />
 
                 <label htmlFor="age">Age :</label>
                 <input type="number" placeholder="Enter your age" id="age" {...register("age")} />
-                <p>{errors.age.message}</p>
+                <p>{errors.age?.message}</p>
                 <br />
 
                 <button type="submit">Submit</button>

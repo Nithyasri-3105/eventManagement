@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import API from "../api";
+import API from "../components/api";
 import { jwtDecode } from "jwt-decode";
 
 function Login() {
@@ -23,7 +23,7 @@ function Login() {
         e.preventDefault();
 
         try {
-            const response = await API.post("/api/users/login", logindata);
+            const response = await API.post("/api/auth/login", logindata);
 
             if (response.data.success === true) {
 
