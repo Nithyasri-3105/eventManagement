@@ -1,65 +1,40 @@
 
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { registerSchema } from "../components/FormSchema/registerSchema";
 
 function Register() {
 
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        age: "",
-        password: ""
+    const { register, handleSubmit, formState: { errors } } = useForm({
+        resolver: zodResolver(registerSchema)
     });
 
-    const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.id]: e.target.value
-        });
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log(formData);
+    const onSubmit = (data) => {
+        console.log(data);
     };
 
     return (
         <div>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit(onSubmit)}>
 
                 <label htmlFor="name">Name:</label>
-                <input
-                    type="text"
-                    placeholder="enter your name"
-                    id="name"
-                    onChange={handleChange}
-                />
+                <input type="text" placeholder="Enter your name" {...register("name")} />
+                <p>{errors.name?.message}</p>
                 <br />
 
                 <label htmlFor="email">Email:</label>
-                <input
-                    type="email"
-                    placeholder="enter your email"
-                    id="email"
-                    onChange={handleChange}
-                />
+                <input type="email" placeholder="Enter your email" {...register("email")} />
+                <p>{errors.email?.message}</p>
                 <br />
 
                 <label htmlFor="age">Age:</label>
-                <input
-                    type="number"
-                    placeholder="enter your age"
-                    id="age"
-                    onChange={handleChange}
-                />
+                <input type="number" placeholder="Enter your age" {...register("age")} />
+                <p>{errors.age?.message}</p>
                 <br />
 
                 <label htmlFor="password">Password:</label>
-                <input
-                    type="password"
-                    placeholder="enter your password"
-                    id="password"
-                    onChange={handleChange}
-                />
+                <input type="password" placeholder="Enter your password" {...register("password")} />
+                <p>{errors.password?.message}</p>
                 <br />
 
                 <button type="submit">Register</button>
