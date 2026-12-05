@@ -1,51 +1,96 @@
-
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import API from "../api";
+import { jwtDecode } from "jwt-decode";
 
 function Login() {
 
-    const [formData, setFormData] = useState({
+    const [logindata, setLogindata] = useState({
         email: "",
         password: ""
     });
 
-    const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.id]: e.target.value
-        });
-    };
+    const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    function handlechange(e) {
+        setLogindata({
+            ...logindata,
+            [e.target.name]: e.target.value
+        });
+    }
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log(formData);
+
+        try {
+            const response = await API.post("/api/users/login", logindata);
+
+            if (response.data.success === true) {
+
+                localStorage.setItem("token", response.data.token);
+
+                const decode = jwtDecode(response.data.token);
+
+                console.log(decode);
+
+                if (decode.role === "admin") {
+                    alert("Login successful");
+
+                    navigate("/admin/dashboard", {
+                        state: response.data.user
+                    });
+                }
+                else if (decode.role === "student") {
+                    alert("Login successful");
+
+                    navigate("/student/dashboard", {
+                        state: response.data.user
+                    });
+                }
+            }
+        }
+        catch (error) {
+            console.log(error);
+            console.log(error.response?.data);
+        }
     };
 
     return (
-        <div>
+        <>
             <form onSubmit={handleSubmit}>
 
-                <label htmlFor="email">Email:</label>
+                <h1>Login</h1>
+
+                <label htmlFor="email">Email :</label>
+
                 <input
                     type="email"
-                    placeholder="enter your email"
                     id="email"
-                    onChange={handleChange}
+                    placeholder="Enter your email"
+                    name="email"
+                    onChange={handlechange}
+                    required
                 />
+
                 <br />
 
-                <label htmlFor="password">Password:</label>
+                <label htmlFor="password">Password :</label>
+
                 <input
                     type="password"
-                    placeholder="enter your password"
                     id="password"
-                    onChange={handleChange}
+                    placeholder="Enter your password"
+                    name="password"
+                    onChange={handlechange}
+                    required
                 />
+
                 <br />
 
-                <button type="submit">Login</button>
+                <button type="submit">Submit</button>
 
             </form>
-        </div>
+        </>
     );
 }
 
