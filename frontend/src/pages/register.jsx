@@ -1,31 +1,72 @@
+
+import { useState } from "react";
+
 function Register() {
-    
 
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        age: "",
+        password: ""
+    });
 
-    return(
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.id]: e.target.value
+        });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log(formData);
+    };
+
+    return (
         <div>
-        <form>
-        <label htmlFor="name">Name:</label>
-        <input type="text" placeholder="enter your name" id="name" 
-        onChange={(e)=>console.log(e.target.value)}></input>
-        <br/>
+            <form onSubmit={handleSubmit}>
 
-        <label htmlFor="email">Email:</label>
-        <input type="text"  placeholder="enter your email" id="email" onChange={(e)=>console.log(e.target.value)}></input>
-        <br/>
+                <label htmlFor="name">Name:</label>
+                <input
+                    type="text"
+                    placeholder="enter your name"
+                    id="name"
+                    onChange={handleChange}
+                />
+                <br />
 
-        <label htmlFor="age">Age:</label>
-        <input type="text" placeholder="enter your age" id="age" onChange={(e)=>console.log(e.target.value)}></input>
-        <br/>
+                <label htmlFor="email">Email:</label>
+                <input
+                    type="email"
+                    placeholder="enter your email"
+                    id="email"
+                    onChange={handleChange}
+                />
+                <br />
 
-        <label htmlFor="place">Place:</label>
-        <input type="text" placeholder="enter your place" id="place" onChange={(e)=>console.log(e.target.value)}></input>
-<br/>
-<button type="submit">button</button>
+                <label htmlFor="age">Age:</label>
+                <input
+                    type="number"
+                    placeholder="enter your age"
+                    id="age"
+                    onChange={handleChange}
+                />
+                <br />
 
-        </form>
+                <label htmlFor="password">Password:</label>
+                <input
+                    type="password"
+                    placeholder="enter your password"
+                    id="password"
+                    onChange={handleChange}
+                />
+                <br />
+
+                <button type="submit">Register</button>
+
+            </form>
         </div>
-    )
+    );
 }
 
 export default Register;

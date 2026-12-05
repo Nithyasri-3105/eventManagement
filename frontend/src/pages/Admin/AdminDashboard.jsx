@@ -1,11 +1,12 @@
+
 function AdminDashboard() {
-    return ( 
+
+    return (
         <div>
-            <p>
-                Welcomee
-            </p>
+            <h2>Welcome Admin</h2>
+            <p>Manage College Events</p>
         </div>
-     );
+    );
 }
 
 export default AdminDashboard;
